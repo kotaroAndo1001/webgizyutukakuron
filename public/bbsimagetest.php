@@ -1,3 +1,4 @@
+
 <?php
 $dbh = new PDO('mysql:host=mysql;dbname=example_db', 'root', '');
 
@@ -41,6 +42,9 @@ if (isset($_POST['body'])) {
 $select_sth = $dbh->prepare('SELECT * FROM bbs_entries ORDER BY created_at DESC');
 $select_sth->execute();
 ?>
+<head>
+  <title>画像投稿できる掲示板</title>
+</head>
 
 <!-- フォームのPOST先はこのファイル自身にする -->
 <form method="POST" action="./bbsimagetest.php" enctype="multipart/form-data">
@@ -87,5 +91,6 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+
 
 
